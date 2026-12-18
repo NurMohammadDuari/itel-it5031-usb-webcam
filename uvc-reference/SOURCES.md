@@ -138,6 +138,11 @@ at the bottom.
     `USB\VID_1782&PID_4D04` (drvsky and similar) - noted in
     uvc/uvc_desc.h as an alternative PID choice for Win7-era hosts.
     Not present anywhere in the 4 MiB dump (verified absence).
+14. **Prior art (reported, not verified): Monkey Builds, "monkey builds a
+    gta phone"** (Servo A50 Pro, MT6261, virtual-COM peripheral for GTA V,
+    YouTube December 2026) - video analysis + transcript supplied to this
+    project. Summarized and mapped to our plan in RELATED-WORK.md; treated
+    as workflow reference only, not as evidence about the IT5031 hardware.
 
 ---
 
@@ -151,3 +156,4 @@ at the bottom.
 | 2026-12-18 | beacon streaming endpoint EP1 IN (0x81) -> **EP3 IN (0x83)** for the FDL-context build (`-DUVC_EP_ADDR=0x83u` in `ram_load/beacon.mk`) | EP3 is the bulk path usbio.c actually exercised on silicon |
 | 2026-12-18 | added the beacon build harness (`startup.S`, `link.ld`, `libc_min.c`, `include/string.h`, `beacon.mk`) and **built `uvc_beacon.bin`** (9,616 bytes, SHA-256 `0d1af66e...`, ARM926EJ-S) | the first runnable RAM payload; rebuild with `make -f ram_load/beacon.mk` |
 | 2026-12-18 | added `ram_load/` (beacon + runbook + validator), `tools/make_test_jpeg.py`, this file | runbook/sourcing gaps flagged in the handoff |
+| 2026-12-18 | added `RELATED-WORK.md` (Servo A50 Pro / MT6261 comparable project) and report Section 13; amended W4 (runtime frame-geometry query) and W7 (recovery-path checklist) in INTEGRATION.md | comparable prior art supplied to the handoff chain; lessons: backup discipline, hardware-revision variance, serial-peripheral fallback |

@@ -63,14 +63,20 @@ once its register block is validated.
 
 ### W4 - frame pump
 `uvc_stream.c` is the pump. Camera-side wiring:
-1. borrow the preview/capture buffer under the IMG mutex pool (**A6**,
+1. **First query what the sensor actually delivers at runtime** - the
+   declared 320x240 is our descriptor's assumption, and comparable devices
+   of this class ship with unit-level hardware revisions (see
+   RELATED-WORK.md lesson 2). Read the delivered frame geometry and the
+   buffer handles from the runtime objects; enlarge the frame descriptor
+   and `uvc_desc_format()` together if the encoder gives larger frames;
+2. borrow the preview/capture buffer under the IMG mutex pool (**A6**,
    handles are runtime-created - read them at runtime, never hardcode);
-2. wait on the capture callback semaphore (owner code near **A11**
+3. wait on the capture callback semaphore (owner code near **A11**
    strings, CAPN entry 538);
-3. run the hardware JPEG encode (wrapper module, CAPN entry 281,
+4. run the hardware JPEG encode (wrapper module, CAPN entry 281,
    "encoder, using dsp to encoding"); MJPEG output shape already exists
    (recorder format table `wavf MJPG h263 mp4v`, CAPN entry 154);
-4. hand the encoded frame to `uvc_stream_submit_frame()`; the release
+5. hand the encoded frame to `uvc_stream_submit_frame()`; the release
    callback returns the buffer to the pool.
 Timing discipline: single in-flight transfer per endpoint, frames dropped
 (not queued) when busy - the pump implements both.
@@ -97,6 +103,11 @@ of this tooling exists in the analysis scripts (01-08); the writer does
 not exist yet.
 
 ### W7 - validation ladder (in order, never skip)
+0. **Confirm the recovery path before the first experiment** (checklist:
+   battery-out boot-key entry into download mode observed once, FDL1 +
+   `spd_dump` on the workspace, runbook read end-to-end). The comparable
+   project in RELATED-WORK.md lost a unit because this step came last;
+   here it comes first.
 1. Host tests (`host_test/`) - done, all passing.
 2. RAM-load the modified image through boot ROM download mode
    (`1782:4D00`, A9) with FDL1 + `spd_dump` on the HDD workspace
@@ -110,6 +121,14 @@ not exist yet.
    verified full-flash readback backup and a documented recovery path
    (boot ROM download mode is flash-content-independent, so recovery is
    always possible).
+
+### Fallback branch (decision point after E1/W4)
+If the UVC frame pump proves too heavy for the RTOS timing or memory
+budget, evaluate the **serial-peripheral pivot** before descriptor
+alternatives: the firmware's existing `USB_Virtual Com` mode plus a small
+host application. The comparable MT6261 project (RELATED-WORK.md) is an
+existence proof that this transport works on sibling silicon with a cheap
+C#-serial host app.
 
 ## 2. Unverified items that MUST be confirmed on silicon
 

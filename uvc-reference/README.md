@@ -82,6 +82,8 @@ tools/
   make_test_jpeg.py      regenerates ram_load/testframe.h (Pillow)
 SOURCES.md               upstream GitHub/web cross-check audit trail
 INTEGRATION.md           W1-W7 work plan for the developer, with anchors
+RELATED-WORK.md          comparable prior art (Servo A50 Pro / MT6261 GTA
+                         V peripheral) and the lessons adopted from it
 ```
 
 ## Run the self-tests
@@ -134,6 +136,14 @@ length is **34 bytes** for a bcdUVC 1.1 device (the Linux host driver
 
 ## Version history
 
+- **2026-12-18 (v1.3)** - added `RELATED-WORK.md`: analysis of a directly
+  comparable prior-art project (Monkey Builds' Servo A50 Pro / MT6261 GTA V
+  peripheral, supplied as a video analysis + transcript) with a
+  platform-comparison table, a workflow mapping to our W-plan, the four
+  lessons adopted (backup discipline, hardware-revision variance -> runtime
+  frame-geometry query in W4, recovery-path-first checklist in W7,
+  serial-peripheral fallback branch) and explicit guardrails on what does
+  not transfer. INTEGRATION.md W4/W7 amended accordingly.
 - **2026-12-18 (v1.2)** - found the silicon-proven SC6531E USB device
   register map in fpdoom/barebox `usbio.c` (GitHub; see SOURCES.md 7-8)
   and rewrote the HAL from it (GPL-2.0-only attribution); switched the
