@@ -1,0 +1,283 @@
+{
+  "tool": "06_camera_path_trace.py",
+  "mode": "read-only",
+  "user_strings": {
+    "DCAMERA Queue": {
+      "offset": "0x238574",
+      "verified": true,
+      "capn_entry": {
+        "entry": 568,
+        "start": 2326528,
+        "end": 2330624
+      }
+    },
+    "T_DCAMERA": {
+      "offset": "0x238584",
+      "verified": true,
+      "capn_entry": {
+        "entry": 568,
+        "start": 2326528,
+        "end": 2330624
+      }
+    },
+    "DCAMERA Timer": {
+      "offset": "0x2a5518",
+      "verified": true,
+      "capn_entry": {
+        "entry": 677,
+        "start": 2772992,
+        "end": 2777088
+      }
+    },
+    "IMG_GET_FRAME_MUTEX": {
+      "offset": "0x8ba0",
+      "verified": true,
+      "capn_entry": {
+        "entry": 8,
+        "start": 32768,
+        "end": 36864
+      }
+    },
+    "IMG_GET_INFO_MUTEX": {
+      "offset": "0x8bb4",
+      "verified": true,
+      "capn_entry": {
+        "entry": 8,
+        "start": 32768,
+        "end": 36864
+      }
+    },
+    "capture callback semaphore": {
+      "offset": "0x21a5ec",
+      "verified": true,
+      "capn_entry": {
+        "entry": 538,
+        "start": 2203648,
+        "end": 2207744
+      }
+    },
+    "callback audio semaphore": {
+      "offset": "0x21a608",
+      "verified": true,
+      "capn_entry": {
+        "entry": 538,
+        "start": 2203648,
+        "end": 2207744
+      }
+    },
+    "JPEG_DEC_ENC_SEMAP": {
+      "offset": "0x9d024",
+      "verified": true,
+      "capn_entry": {
+        "entry": 157,
+        "start": 643072,
+        "end": 647168
+      }
+    },
+    "JPEG_FREE_RES_SEMAP": {
+      "offset": "0x9d038",
+      "verified": true,
+      "capn_entry": {
+        "entry": 157,
+        "start": 643072,
+        "end": 647168
+      }
+    },
+    "JPEG_CTL: polling the vlc is done!": {
+      "offset": "0x11b894",
+      "verified": true,
+      "capn_entry": {
+        "entry": 283,
+        "start": 1159168,
+        "end": 1163264
+      }
+    },
+    "BSM_DEBUG: polling bsm status": {
+      "offset": "0x11b5a0",
+      "verified": true,
+      "capn_entry": {
+        "entry": 283,
+        "start": 1159168,
+        "end": 1163264
+      }
+    },
+    "jpg encoder wrapper module": {
+      "offset": "0x119800",
+      "verified": true,
+      "capn_entry": {
+        "entry": 281,
+        "start": 1150976,
+        "end": 1155072
+      }
+    },
+    "MJPG_ENC queue": {
+      "offset": "0x119850",
+      "verified": true,
+      "capn_entry": {
+        "entry": 281,
+        "start": 1150976,
+        "end": 1155072
+      }
+    },
+    "MJPG_ENC": {
+      "offset": "0x119860",
+      "verified": true,
+      "capn_entry": {
+        "entry": 281,
+        "start": 1150976,
+        "end": 1155072
+      }
+    },
+    "encoder, using dsp to encoding": {
+      "offset": "0x1420f4",
+      "verified": true,
+      "capn_entry": {
+        "entry": 322,
+        "start": 1318912,
+        "end": 1323008
+      }
+    },
+    "SENSOR SYNC MUTEX": {
+      "offset": "0x2a5920",
+      "verified": true,
+      "capn_entry": {
+        "entry": 677,
+        "start": 2772992,
+        "end": 2777088
+      }
+    },
+    "VideoHandler (MP4 mux)": {
+      "offset": "0x140364",
+      "verified": true,
+      "capn_entry": {
+        "entry": 320,
+        "start": 1310720,
+        "end": 1314816
+      }
+    },
+    "wavfMJPG (formats)": {
+      "offset": "0x9ac3c",
+      "verified": true,
+      "capn_entry": {
+        "entry": 154,
+        "start": 630784,
+        "end": 634880
+      }
+    },
+    "JPEG Codec": {
+      "offset": "0x97e92",
+      "verified": true,
+      "capn_entry": {
+        "entry": 151,
+        "start": 618496,
+        "end": 622592
+      }
+    }
+  },
+  "rsrc_strings": {
+    "PC Camera": {
+      "offset": "0xbb634",
+      "verified": true,
+      "capn_entry": {
+        "entry": 187,
+        "start": 765952,
+        "end": 770048
+      }
+    },
+    "Please select USB application": {
+      "offset": "0xbb5e4",
+      "verified": true,
+      "capn_entry": {
+        "entry": 187,
+        "start": 765952,
+        "end": 770048
+      }
+    },
+    "denial: PC camera": {
+      "offset": "0x5f628",
+      "verified": true,
+      "capn_entry": {
+        "entry": 95,
+        "start": 389120,
+        "end": 393216
+      }
+    },
+    "denial: U disk": {
+      "offset": "0x5f5f4",
+      "verified": true,
+      "capn_entry": {
+        "entry": 95,
+        "start": 389120,
+        "end": 393216
+      }
+    }
+  },
+  "img_mutex_pool_word": {
+    "file_offset": "0x8B9C",
+    "value": "0x42ccfb8",
+    "in_init1": true,
+    "init1_file_offset": "0x32a8"
+  },
+  "img_op_disasm": [
+    "008b7e: push {r4, r5, r6, lr}",
+    "008b80: ldr r4, [pc, #0x18]",
+    "008b82: movs r5, r0",
+    "008b84: ldr r0, [r4, #4]",
+    "008b86: bl #0x23c54c",
+    "008b8a: movs r0, r5",
+    "008b8c: bl #0x4344c",
+    "008b90: movs r5, r0",
+    "008b92: ldr r0, [r4, #4]",
+    "008b94: bl #0x23c55c",
+    "008b98: movs r0, r5",
+    "008b9a: pop {r4, r5, r6, pc}"
+  ],
+  "recorder_format_table": {
+    "offset": "0x9AC30",
+    "bytes": "736161637370636d6d730011776176664d4a5047683236336d703476756469736b0000003367700061766900fcb835047f9f09085cb9350474b93504030010b5",
+    "ascii": "saacspcmms\u0000\u0011wavfMJPGh263mp4vudisk\u0000\u0000\u00003gp\u0000avi\u0000\u00fc\u00b85\u0004\u007f\u009f\t\b\\\u00b95\u0004t\u00b95\u0004\u0003\u0000\u0010\u00b5"
+  },
+  "absence_checks": {
+    "ps.bin": {
+      "pid_4d04_bytes_82_17_04_4d": -1,
+      "interface_class_0x0e_chain_09_04_00_00_xx_0e": 1,
+      "string_sci_usb_camera": -1,
+      "string_scicamd": -1
+    },
+    "kern.bin": {
+      "pid_4d04_bytes_82_17_04_4d": -1,
+      "interface_class_0x0e_chain_09_04_00_00_xx_0e": 0,
+      "string_sci_usb_camera": -1,
+      "string_scicamd": -1
+    },
+    "user.bin": {
+      "pid_4d04_bytes_82_17_04_4d": -1,
+      "interface_class_0x0e_chain_09_04_00_00_xx_0e": 0,
+      "string_sci_usb_camera": -1,
+      "string_scicamd": -1
+    },
+    "rsrc.bin": {
+      "pid_4d04_bytes_82_17_04_4d": -1,
+      "interface_class_0x0e_chain_09_04_00_00_xx_0e": 1,
+      "string_sci_usb_camera": -1,
+      "string_scicamd": -1
+    },
+    "init_04047000": {
+      "pid_4d04_bytes_82_17_04_4d": -1,
+      "interface_class_0x0e_chain_09_04_00_00_xx_0e": 0,
+      "string_sci_usb_camera": -1,
+      "string_scicamd": -1
+    },
+    "init_042c9d10": {
+      "pid_4d04_bytes_82_17_04_4d": -1,
+      "interface_class_0x0e_chain_09_04_00_00_xx_0e": 0,
+      "string_sci_usb_camera": -1,
+      "string_scicamd": -1
+    },
+    "full_dump": {
+      "pid_4d04_bytes_82_17_04_4d": -1,
+      "pid_4d00_bytes": 1,
+      "pid_4d01_bytes": 1
+    }
+  }
+}

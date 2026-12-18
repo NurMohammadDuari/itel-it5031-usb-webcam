@@ -1,0 +1,214 @@
+kern 0xf320 table: ['0x42cf1bc', '0x40a', '0x404', '0x405', '0x406', '0x407', '0x409', '0x40e', '0x40f', '0x411']
+kern 0xf410 words: ['0x206801', '0xedacf045', '0xbd702001', '0x432d210', '0x42cf1c0']
+--- kern USB service code 0x0400F348 (base 0x4000000, file 0xf348) ---
+0400f348: 0020         movs r0, #0
+0400f34a: 344b         ldr r3, [pc, #0xd0]
+0400f34c: 0200         movs r2, r0
+0400f34e: 10b4         push {r4}
+0400f350: 0721         movs r1, #7
+0400f352: 9400         lsls r4, r2, #2
+0400f354: 1c59         ldr r4, [r3, r4]
+0400f356: 002c         cmp r4, #0
+0400f358: 00d0         beq #0x400f35c
+0400f35a: 401c         adds r0, r0, #1
+0400f35c: 521c         adds r2, r2, #1
+0400f35e: 491e         subs r1, r1, #1
+0400f360: f7d1         bne #0x400f352
+0400f362: 10bc         pop {r4}
+0400f364: 7047         bx lr
+0400f366: 2e49         ldr r1, [pc, #0xb8]
+0400f368: 0868         ldr r0, [r1]
+0400f36a: 0728         cmp r0, #7
+0400f36c: 08da         bge #0x400f380
+0400f36e: 2b4a         ldr r2, [pc, #0xac]
+0400f370: 8300         lsls r3, r0, #2
+0400f372: d358         ldr r3, [r2, r3]
+0400f374: 002b         cmp r3, #0
+0400f376: 07d1         bne #0x400f388
+0400f378: 401c         adds r0, r0, #1
+0400f37a: 0728         cmp r0, #7
+0400f37c: 0860         str r0, [r1]
+0400f37e: f7db         blt #0x400f370
+0400f380: 0020         movs r0, #0
+0400f382: 0860         str r0, [r1]
+0400f384: 0720         movs r0, #7
+0400f386: 7047         bx lr
+0400f388: 401c         adds r0, r0, #1
+0400f38a: 0860         str r0, [r1]
+0400f38c: 401e         subs r0, r0, #1
+0400f38e: 7047         bx lr
+0400f390: 2348         ldr r0, [pc, #0x8c]
+0400f392: 0068         ldr r0, [r0]
+0400f394: 7047         bx lr
+0400f396: 70b5         push {r4, r5, r6, lr}
+0400f398: 0400         movs r4, r0
+0400f39a: 2148         ldr r0, [pc, #0x84]
+0400f39c: 214d         ldr r5, [pc, #0x84]
+0400f39e: 0460         str r4, [r0]
+0400f3a0: 2868         ldr r0, [r5]
+0400f3a2: 21f022eb     blx #0x40309e8
+0400f3a6: 0028         cmp r0, #0
+0400f3a8: 02d0         beq #0x400f3b0
+0400f3aa: 2868         ldr r0, [r5]
+0400f3ac: 45f088ee     blx #0x40550c0
+0400f3b0: 1d4a         ldr r2, [pc, #0x74]
+0400f3b2: 1e49         ldr r1, [pc, #0x78]
+0400f3b4: 2868         ldr r0, [r5]
+0400f3b6: 45f040ee     blx #0x4055038
+0400f3ba: 2868         ldr r0, [r5]
+0400f3bc: 45f040ee     blx #0x4055040
+0400f3c0: 002c         cmp r4, #0
+0400f3c2: 01d1         bne #0x400f3c8
+0400f3c4: 0120         movs r0, #1
+0400f3c6: 70bd         pop {r4, r5, r6, pc}
+0400f3c8: 1020         movs r0, #0x10
+0400f3ca: 45f052ec     blx #0x4054c70
+0400f3ce: 0500         movs r5, r0
+0400f3d0: 0f20         movs r0, #0xf
+0400f3d2: 0003         lsls r0, r0, #0xc
+0400f3d4: 0443         orrs r4, r0
+0400f3d6: 1021         movs r1, #0x10
+0400f3d8: 2c80         strh r4, [r5]
+0400f3da: 6980         strh r1, [r5, #2]
+0400f3dc: 45f07ced     blx #0x4054ed8
+0400f3e0: e860         str r0, [r5, #0xc]
+0400f3e2: 1348         ldr r0, [pc, #0x4c]
+0400f3e4: 0168         ldr r1, [r0]
+0400f3e6: 2800         movs r0, r5
+0400f3e8: 45f0c2ed     blx #0x4054f70
+0400f3ec: 0120         movs r0, #1
+0400f3ee: 70bd         pop {r4, r5, r6, pc}
+0400f3f0: 70b5         push {r4, r5, r6, lr}
+0400f3f2: 0500         movs r5, r0
+0400f3f4: 1020         movs r0, #0x10
+0400f3f6: 45f03cec     blx #0x4054c70
+0400f3fa: 0400         movs r4, r0
+0400f3fc: 0f20         movs r0, #0xf
+0400f3fe: 0002         lsls r0, r0, #8
+0400f400: 0543         orrs r5, r0
+0400f402: 1021         movs r1, #0x10
+0400f404: 2580         strh r5, [r4]
+0400f406: 6180         strh r1, [r4, #2]
+0400f408: 45f066ed     blx #0x4054ed8
+0400f40c: e060         str r0, [r4, #0xc]
+0400f40e: 0848         ldr r0, [pc, #0x20]
+0400f410: 0168         ldr r1, [r0]
+0400f412: 2000         movs r0, r4
+0400f414: 45f0aced     blx #0x4054f70
+0400f418: 0120         movs r0, #1
+0400f41a: 70bd         pop {r4, r5, r6, pc}
+0400f41c: 10d2         bhs #0x400f440
+0400f41e: 3204         lsls r2, r6, #0x10
+0400f420: c0f12c04     rsb.w r4, r0, #0x2c
+0400f424: 1cc7         stm r7!, {r2, r3, r4}
+0400f426: 2c04         lsls r4, r5, #0x10
+0400f428: 983a         subs r2, #0x98
+0400f42a: 0000         movs r0, r0
+0400f42c: 5985         strh r1, [r3, #0x2a]
+0400f42e: 0004         lsls r0, r0, #0x10
+
+init1 table @0x54AC (0x042CF1BC):
+0x42cf1bc: 00 00 00 00 00 00 00 00 01 00 00 00 00 00 00 00
+0x42cf1cc: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0x42cf1dc: ff ff ff ff 00 00 00 00 00 00 00 00 00 00 00 00
+0x42cf1ec: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0x42cf1fc: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0x42cf20c: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0x42cf21c: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0x42cf22c: 00 00 00 00 00 00 00 00 00 00 a7 16 a7 05 00 00
+as u32: ['0x0', '0x0', '0x1', '0x0', '0x0', '0x0', '0x0', '0x0', '0xffffffff', '0x0', '0x0', '0x0', '0x0', '0x0', '0x0', '0x0', '0x0', '0x0', '0x0', '0x0', '0x0', '0x0', '0x0', '0x0', '0x0', '0x0', '0x0', '0x0', '0x0', '0x0', '0x16a70000', '0x5a7']
+
+init1 table @0x2A0C (0x042CC71C):
+0x42cc71c: 00 00 00 00 ff ff ff ff 00 00 00 00 00 00 00 00
+0x42cc72c: 32 44 04 04 36 44 04 04 3a 44 04 04 3e 44 04 04
+0x42cc73c: 42 44 04 04 46 44 04 04 4a 44 04 04 4e 44 04 04
+0x42cc74c: 52 44 04 04 56 44 04 04 00 00 00 00 00 00 00 00
+0x42cc75c: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0x42cc76c: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+
+MMIO constants: {'init1:0x20A00000': ['0x42caef0', '0x42cc612'], 'init1:0x20800000': ['0x42cc5da'], 'init1:0x20D00000': ['0x42d5726']}
+--- init1 code 0x042CF110..0x042CF1B8 (before table) (base 0x42c9d10, file 0x5400) ---
+042cf110: 10fa         .byte 0x10, 0xfa
+042cf112: 0000         movs r0, r0
+042cf114: 0900         movs r1, r1
+042cf116: 0000         movs r0, r0
+042cf118: 11fa         .byte 0x11, 0xfa
+042cf11a: 0000         movs r0, r0
+042cf11c: 0a00         movs r2, r1
+042cf11e: 0000         movs r0, r0
+042cf120: 12fa         .byte 0x12, 0xfa
+042cf122: 0000         movs r0, r0
+042cf124: 0b00         movs r3, r1
+042cf126: 0000         movs r0, r0
+042cf128: 13fa         .byte 0x13, 0xfa
+042cf12a: 0000         movs r0, r0
+042cf12c: 0000         movs r0, r0
+042cf12e: 0000         movs r0, r0
+042cf130: 0000         movs r0, r0
+042cf132: 0000         movs r0, r0
+042cf134: 0d00         movs r5, r1
+042cf136: 0000         movs r0, r0
+042cf138: 0000         movs r0, r0
+042cf13a: 0000         movs r0, r0
+042cf13c: 0d00         movs r5, r1
+042cf13e: 0000         movs r0, r0
+042cf140: 0000         movs r0, r0
+042cf142: 0000         movs r0, r0
+042cf144: 0000         movs r0, r0
+042cf146: 0000         movs r0, r0
+042cf148: 0000         movs r0, r0
+042cf14a: 0000         movs r0, r0
+042cf14c: 0000         movs r0, r0
+042cf14e: 0000         movs r0, r0
+042cf150: 0000         movs r0, r0
+042cf152: 0000         movs r0, r0
+042cf154: 0000         movs r0, r0
+042cf156: 0000         movs r0, r0
+042cf158: 0000         movs r0, r0
+042cf15a: 0000         movs r0, r0
+042cf15c: 0000         movs r0, r0
+042cf15e: 0000         movs r0, r0
+042cf160: 0000         movs r0, r0
+042cf162: 0000         movs r0, r0
+042cf164: 0000         movs r0, r0
+042cf166: 0000         movs r0, r0
+042cf168: 0000         movs r0, r0
+042cf16a: 0000         movs r0, r0
+042cf16c: 0000         movs r0, r0
+042cf16e: 0000         movs r0, r0
+042cf170: 0000         movs r0, r0
+042cf172: 0000         movs r0, r0
+042cf174: 0000         movs r0, r0
+042cf176: 0000         movs r0, r0
+042cf178: 0000         movs r0, r0
+042cf17a: 0000         movs r0, r0
+042cf17c: 0000         movs r0, r0
+042cf17e: 0000         movs r0, r0
+042cf180: 0000         movs r0, r0
+042cf182: 0000         movs r0, r0
+042cf184: 0000         movs r0, r0
+042cf186: 0000         movs r0, r0
+042cf188: ffff         .byte 0xff, 0xff
+042cf18a: ffff         .byte 0xff, 0xff
+042cf18c: 0000         movs r0, r0
+042cf18e: 0000         movs r0, r0
+042cf190: 0000         movs r0, r0
+042cf192: 0000         movs r0, r0
+042cf194: 0000         movs r0, r0
+042cf196: 0000         movs r0, r0
+042cf198: 0000         movs r0, r0
+042cf19a: 0000         movs r0, r0
+042cf19c: 0000         movs r0, r0
+042cf19e: 0000         movs r0, r0
+042cf1a0: 0000         movs r0, r0
+042cf1a2: 0000         movs r0, r0
+042cf1a4: ffff         .byte 0xff, 0xff
+042cf1a6: ffff         .byte 0xff, 0xff
+042cf1a8: ffff         .byte 0xff, 0xff
+042cf1aa: ffff         .byte 0xff, 0xff
+042cf1ac: 0000         movs r0, r0
+042cf1ae: 0504         lsls r5, r0, #0x10
+042cf1b0: 0101         lsls r1, r0, #4
+042cf1b2: 0302         lsls r3, r0, #8
+042cf1b4: ffff         .byte 0xff, 0xff
+042cf1b6: ffff         .byte 0xff, 0xff

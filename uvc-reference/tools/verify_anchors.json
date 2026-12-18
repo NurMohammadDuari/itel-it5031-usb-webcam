@@ -1,0 +1,186 @@
+{
+ "mode": "read-only",
+ "hashes": {
+  "kern.bin": "bbe2bb7421a0338e",
+  "init_042c9d10.mine.bin": "b973950eeaaf9382",
+  "ps(first1MiB)": "472556fde7610812",
+  "user.bin": "b42b66928ff31e5f"
+ },
+ "A1_kern_msg_table_0xF320": {
+  "word0_ptr": "0x42cf1bc",
+  "msg_ids": [
+   "0x40a",
+   "0x404",
+   "0x405",
+   "0x406",
+   "0x407",
+   "0x409",
+   "0x40e",
+   "0x40f",
+   "0x411"
+  ],
+  "expect_ptr_0x042CF1BC": true
+ },
+ "A2_ep_name_table_0x042CC71C": {
+  "pointers": [
+   "0x4044432",
+   "0x4044436",
+   "0x404443a",
+   "0x404443e",
+   "0x4044442",
+   "0x4044446",
+   "0x404444a",
+   "0x404444e"
+  ],
+  "strings": [
+   "ep0",
+   "ep1",
+   "ep2",
+   "ep3",
+   "ep4",
+   "ep5",
+   "ep6",
+   "ep7"
+  ],
+  "is_ep0_ep9": true
+ },
+ "A3_service_state_0x042CF1BC": {
+  "first16_words": [
+   "0x0",
+   "0x0",
+   "0x1",
+   "0x0",
+   "0x0",
+   "0x0",
+   "0x0",
+   "0x0",
+   "0xffffffff",
+   "0x0",
+   "0x0",
+   "0x0",
+   "0x0",
+   "0x0",
+   "0x0",
+   "0x0"
+  ]
+ },
+ "A4_config_slots_0x042D1740": {
+  "template_ptrs_at_word8_9": [
+   "0x4042e40",
+   "0x4042eb0"
+  ],
+  "expect": [
+   "0x4042e40",
+   "0x4042eb0"
+  ],
+  "nonzero_words": 21
+ },
+ "A5_mode_flags_0x042D4930": {
+  "words": [
+   "0x0",
+   "0x0",
+   "0x0",
+   "0x0",
+   "0x0",
+   "0x0",
+   "0x0",
+   "0x0"
+  ]
+ },
+ "A6_img_mutex_pool_0x042CCFB8": {
+  "user_bin_literal_offset": "0x8b9c",
+  "init1_pool_file_offset": "0x32a8",
+  "user_literal_expect": "0x8b9c"
+ },
+ "A7_provider_0x04015FE4": {
+  "first_insn": "0xe92d4038",
+  "is_arm_push_prologue": true
+ },
+ "A8_mode_probes": {
+  "0x400EB48": [
+   "0xe51f06e4",
+   "0xe1d000b8",
+   "0xe3500000",
+   "0x13500001",
+   "0x13500003",
+   "0x3a00000",
+   "0x13a00001",
+   "0xe12fff1e"
+  ],
+  "0x400EB68": [
+   "0xe51f0704",
+   "0xe5d00001",
+   "0xe12fff1e",
+   "0xe51f0710",
+   "0xe1d000b8",
+   "0xe20000ff",
+   "0xe12fff1e",
+   "0xe51f06fc"
+  ],
+  "0x400EB74": [
+   "0xe51f0710",
+   "0xe1d000b8",
+   "0xe20000ff",
+   "0xe12fff1e",
+   "0xe51f06fc",
+   "0xe3a01003",
+   "0xe5c01002",
+   "0xe3a01004"
+  ]
+ },
+ "A9_ps_device_descriptors": [
+  {
+   "off": "0x81024",
+   "pid": "0x4d00",
+   "raw": "12011001000000408217004d010000000001"
+  },
+  {
+   "off": "0x89d9c",
+   "pid": "0x4d01",
+   "raw": "12011001000000408217014d010001020301"
+  }
+ ],
+ "A10_ps_config_descriptors": [
+  {
+   "off": "0xefb4",
+   "wTotalLength": 40
+  },
+  {
+   "off": "0x37181",
+   "wTotalLength": 32
+  },
+  {
+   "off": "0x81038",
+   "wTotalLength": 32
+  },
+  {
+   "off": "0x81058",
+   "wTotalLength": 32
+  },
+  {
+   "off": "0x89d5c",
+   "wTotalLength": 32
+  },
+  {
+   "off": "0x89d7c",
+   "wTotalLength": 32
+  }
+ ],
+ "A11_user_camera_strings": {
+  "capture_callback_semaphore": "0x21a5ec",
+  "MJPG_ENC_queue": "0x119850",
+  "img_get_frame_mutex": "0x8ba0",
+  "expect": [
+   "0x21a5ec",
+   "0x119850",
+   "0x8ba0"
+  ]
+ },
+ "A12_controller_base_0x20A00000": {
+  "init_region_VA_refs": [
+   "0x42caef0",
+   "0x42cc612"
+  ]
+ },
+ "all_core_anchors_verified": true
+}

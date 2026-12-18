@@ -1,0 +1,249 @@
+{
+  "tool": "03_region_map.py",
+  "mode": "read-only",
+  "dump_sha256": "14b843ec08023f14c7c7041a7b78151d3b7ce422102077d5b5614e9e458449c7",
+  "structure": {
+    "entry_word_0x0": "0xe59ff01c",
+    "word_at_0x20_marker": "2656",
+    "entry@0x24": "0x78dc8",
+    "entry = 0x78dc8": true,
+    "trapgami@0x434": "5452415047414d49949c3800",
+    "trapgami_kern": "0x389c94",
+    "trapgami_user": "0xb4c44",
+    "hgam@0x4b4": "HGAM.CFS",
+    "hgam_cs0_id": "0xef",
+    "hgam_cs0_size": "0x40",
+    "init_table@0x9fff0": [
+      {
+        "i": 0,
+        "src": "0xa018c",
+        "dst": "0x4047000",
+        "len": "0xf510",
+        "fn": "0x604"
+      },
+      {
+        "i": 1,
+        "src": "0xaf69c",
+        "dst": "0x42c9d10",
+        "len": "0xdbc4",
+        "fn": "0x5a8"
+      },
+      {
+        "i": 2,
+        "src": "0xb480c",
+        "dst": "0x40000000",
+        "len": "0x40c",
+        "fn": "0x604"
+      },
+      {
+        "i": 3,
+        "src": "0xb4c18",
+        "dst": "0x40002000",
+        "len": "0x2c",
+        "fn": "0x604"
+      },
+      {
+        "i": 4,
+        "src": "0xb480c",
+        "dst": "0x42d78d4",
+        "len": "0xa234c",
+        "fn": "0x62c"
+      },
+      {
+        "i": 5,
+        "src": "0xb480c",
+        "dst": "0x43b0000",
+        "len": "0x10000",
+        "fn": "0x62c"
+      },
+      {
+        "i": 6,
+        "src": "0xb4c18",
+        "dst": "0x4000040c",
+        "len": "0x1000",
+        "fn": "0x62c"
+      }
+    ]
+  },
+  "provenance": {
+    "ps.bin": {
+      "size": 655756,
+      "sha256": "6a9a81064f01e9bf2121470b8221984c6b2d7abe0e4d41c1cf9e449089483eea",
+      "matches_prior": true
+    },
+    "init_04047000.bin": {
+      "src": "0xA018C",
+      "dst": "0x04047000",
+      "len": 62736,
+      "matches_prior": true
+    },
+    "init_40000000.bin": {
+      "src": "0xB480C",
+      "dst": "0x40000000",
+      "len": 1036,
+      "matches_prior": true
+    },
+    "init_40002000.bin": {
+      "src": "0xB4C18",
+      "dst": "0x40002000",
+      "len": 44,
+      "matches_prior": true
+    },
+    "keymap.bin": {
+      "src": "0x82848",
+      "len": 96,
+      "matches_prior": true
+    },
+    "fat_2900.img": {
+      "size": 52736,
+      "total_sectors": 103,
+      "boot_sector_offset_in_dump": "0x3f8038",
+      "boot_sector_matches_dump": true,
+      "full_image_verbatim_in_dump": false,
+      "note": "boot sector template at 0x3F8038 (NV area); body beyond 0x200 is not present verbatim - file is a reconstruction of the U-Disk RAM-disk image"
+    }
+  },
+  "decompression_verification": {
+    "init_042c9d10 (sprd_lzdec3 @0xAF69C -> 0x042C9D10, 0xDBC4)": {
+      "my_sha256": "b973950eeaaf93825e9ba4e18159e580d7da21a32b45e829fd1816c4ce85990f",
+      "prior_sha256": "b973950eeaaf93825e9ba4e18159e580d7da21a32b45e829fd1816c4ce85990f",
+      "my_size": 56260,
+      "prior_size": 56260,
+      "byte_identical": true
+    },
+    "user CAPN (902 LZMA entries @0xB4C54)": {
+      "my_sha256": "b42b66928ff31e5f52b1f7de154ba46f05cd446bba6e7773416a2a0d1e605e6b",
+      "prior_sha256": "b42b66928ff31e5f52b1f7de154ba46f05cd446bba6e7773416a2a0d1e605e6b",
+      "my_size": 3691024,
+      "prior_size": 3691024,
+      "byte_identical": true
+    },
+    "rSso CAPN (210 LZMA entries @0x310B94)": {
+      "my_sha256": "fd6432a43f3a6497d233df219606fd9a6a481700ade94dc9eb2480a8e1905001",
+      "prior_sha256": "fd6432a43f3a6497d233df219606fd9a6a481700ade94dc9eb2480a8e1905001",
+      "my_size": 857492,
+      "prior_size": 857492,
+      "byte_identical": true
+    },
+    "kern IMAG (single LZMA @0x389CA4)": {
+      "my_sha256": "bbe2bb7421a0338ec5b4702487c8cebc9a82a027b6479c36b72af577184eff56",
+      "prior_sha256": "bbe2bb7421a0338ec5b4702487c8cebc9a82a027b6479c36b72af577184eff56",
+      "my_size": 280224,
+      "prior_size": 280224,
+      "byte_identical": true
+    }
+  },
+  "capn_user": {
+    "entries": 902,
+    "sum_dec_sizes": 3691024,
+    "max_entry_dec": 4096,
+    "min_entry_dec": 528,
+    "lzma_props_bytes": [
+      "90"
+    ],
+    "dict_sizes": [
+      "0x1000000"
+    ],
+    "all_props_0x5d": false
+  },
+  "capn_rsrc": {
+    "entries": 210,
+    "sum_dec_sizes": 857492,
+    "max_entry_dec": 4096,
+    "min_entry_dec": 1428,
+    "lzma_props_bytes": [
+      "90"
+    ],
+    "dict_sizes": [
+      "0x1000000"
+    ],
+    "all_props_0x5d": false
+  },
+  "slack_0xB4764_0xB480C": {
+    "len": 168,
+    "nonzero": 167,
+    "note": "unconsumed tail of the lzdec3 container / alignment padding; next init entry (raw copy) starts at 0xB480C"
+  },
+  "coverage": {
+    "covered_bytes": 4194304,
+    "dump_bytes": 4194304,
+    "ranges": [
+      {
+        "off": "0x0",
+        "to": "0xa018c",
+        "what": "ps.bin uncompressed"
+      },
+      {
+        "off": "0xa018c",
+        "to": "0xaf69c",
+        "what": "init_04047000 copy"
+      },
+      {
+        "off": "0xaf69c",
+        "to": "0xb4764",
+        "what": "init_042c9d10 lzdec3 stream"
+      },
+      {
+        "off": "0xb4764",
+        "to": "0xb480c",
+        "what": "lzdec3 slack"
+      },
+      {
+        "off": "0xb480c",
+        "to": "0xb4c18",
+        "what": "init_40000000 copy"
+      },
+      {
+        "off": "0xb4c18",
+        "to": "0xb4c44",
+        "what": "init_40002000 copy"
+      },
+      {
+        "off": "0xb4c44",
+        "to": "0x389c6c",
+        "what": "user DRPS region (CAPN user + CAPN rSso + dir)"
+      },
+      {
+        "off": "0x389c6c",
+        "to": "0x389c94",
+        "what": "user COLB directory"
+      },
+      {
+        "off": "0x389c94",
+        "to": "0x389ca4",
+        "what": "kern DRPS header"
+      },
+      {
+        "off": "0x389ca4",
+        "to": "0x3a7a39",
+        "what": "kern IMAG LZMA stream"
+      },
+      {
+        "off": "0x3a7a39",
+        "to": "0x3a7a5c",
+        "what": "kern COLB directory"
+      },
+      {
+        "off": "0x3a7a5c",
+        "to": "0x3aea00",
+        "what": "audio EQ parameter tables + version strings (V1.0.1-B7)"
+      },
+      {
+        "off": "0x3aea00",
+        "to": "0x3b0000",
+        "what": "sparse records / erased (0xFF) flash"
+      },
+      {
+        "off": "0x3b0000",
+        "to": "0x3b8000",
+        "what": "NV head (differs between reads; 1 byte at 0x3B7FFC)"
+      },
+      {
+        "off": "0x3b8000",
+        "to": "0x400000",
+        "what": "NV/storage blocks incl. IMEI records, FAT boot template @0x3F8038"
+      }
+    ],
+    "uncovered_tail": null
+  }
+}
