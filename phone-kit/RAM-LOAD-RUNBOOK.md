@@ -103,6 +103,11 @@ Acceptance:
 
 ### E1 - UVC beacon (first run of new code, still no flash write)
 
+The local `spd_dump` build also provides `ram_exec <image> <address>`. It
+uploads a standalone RAM payload and sends `EXEC_DATA` without waiting for the
+FDL2 version/ACK response. This is required for the beacon, which is not an
+FDL2 image. Use `load_beacon_e1.sh`; do not pass the beacon to normal `fdl`.
+
 The beacon binary already exists in the package (`uvc_beacon.bin`, built
 for the SC6531E ARM926EJ-S; rebuild with `make -f ram_load/beacon.mk`)
 so no cross-compiler setup is required for the first try.

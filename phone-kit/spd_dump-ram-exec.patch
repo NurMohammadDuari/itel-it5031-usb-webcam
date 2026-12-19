@@ -1,0 +1,23 @@
+diff --git a/spd_dump.c b/spd_dump.c
+--- a/spd_dump.c
++++ b/spd_dump.c
+@@ -1356,6 +1356,23 @@ int main(int argc, char **argv) {
+ 			fdl_loaded++;
+ 			argc -= 3; argv += 3;
+ 
++		} else if (!strcmp(argv[1], "ram_exec")) {
++			const char *fn; uint32_t addr;
++			if (argc <= 3) ERR_EXIT("bad command\\n");
++			if (!fdl_loaded) ERR_EXIT("ram_exec requires FDL1 first\\n");
++
++			fn = argv[2];
++			addr = str_to_addr(argv[3], "ram", ram_addr);
++			/* Standalone RAM payloads are not FDL2 images. Upload and
++			 * execute them without waiting for an FDL2 ACK/version reply. */
++			send_file(io, fn, addr, end_data,
++				blk_size ? blk_size : 528, 0, 0);
++			encode_msg(io, BSL_CMD_EXEC_DATA, NULL, 0);
++			send_msg(io);
++			return 0;
++
+ 		} else if (!strcmp(argv[1], "read_flash")) {
