@@ -22,4 +22,7 @@ ps.bin
 user.bin
 rsrc.bin
 fat_2900.img
-nor_fdl1.bin
+
+# NOTE: phone-kit/nor_fdl1.bin is the upstream spreadtrum_flash FDL1 loader
+# (not device firmware) and IS committed - provenance + hash in
+# phone-kit/BUILD-PROVENANCE.md.

@@ -36,7 +36,9 @@ webcam?
 | [`analysis/`](analysis/) | Read-only analysis pipeline: scripts 01–09, machine-readable findings JSONs, decompressed-region manifests. **Re-runnable against your own dump** |
 | [`uvc-reference/`](uvc-reference/) | The camera-USB reference package: UVC 1.1 class layer + SC6531E HAL + board glue + host self-tests + RAM-load kit (`uvc_beacon.bin`). Start here if you are implementing |
 | [`toolkit/`](toolkit/) | `it5031-camera` Python tool: read-only USB audit that watches what identity the phone actually enumerates as |
+| [`phone-kit/`](phone-kit/) | **The runnable kit**: one-command RAM-load webcam loader for Linux + Windows, binaries included (`spd_dump`, `nor_fdl1.bin`, `uvc_beacon.bin`), checksums, safety runbook. Start with `README-FIRST.md` |
 | [`checksums/`](checksums/) | SHA-256 manifests for everything produced downstream |
+| [`DELIVERABLES.md`](DELIVERABLES.md) | Master inventory: every artifact this project produced, where it lives (repo / release assets / private-only) |
 
 ## 2. Device and evidence base
 
@@ -158,7 +160,27 @@ python3 analysis/scripts/09_verify_anchors.py <dumps/>      # anchors A1-A12
 4. Boot ROM download mode is flash-content-independent — a broken USB
    function cannot brick the recovery path, but a bad write can waste the phone.
 
-## 9. License and content boundaries
+## 9. Quick start: run the webcam experiment on the phone (phone-kit/)
+
+One-command RAM-load kit: `phone-kit/load_webcam.sh` (Linux) or
+`phone-kit/load_webcam.bat` (Windows) turns the phone into a UVC webcam
+(test-pattern stream) for the session via boot ROM download mode - no flash
+write, phone stays a normal phone after unplug + power cycle.
+
+**All binaries are committed here**: `phone-kit/linux/spd_dump`,
+`phone-kit/windows/spd_dump.exe` + `libusb-1.0.dll`, `nor_fdl1.bin`,
+`nor_fdl1-srcbuild.bin`, `uvc_beacon.bin` - verify them against
+`phone-kit/CHECKSUMS.txt`, provenance and upstream sources in
+`phone-kit/BUILD-PROVENANCE.md`. To rebuild instead: beacon `make -f
+uvc-reference/ram_load/beacon.mk`; loader + FDL1 from upstream
+ilyakurdyukov/spreadtrum_flash release 1.20260403.
+
+Full safety ladder: `phone-kit/README-FIRST.md`,
+`phone-kit/RAM-LOAD-RUNBOOK.md` and
+`uvc-reference/ram_load/RAM-LOAD-RUNBOOK.md`. Sanity-check the tooling
+first with `phone-kit/host_validate.sh` (PC-side, no phone needed).
+
+## 10. License and content boundaries
 
 - Original analysis scripts, findings, docs, UVC stack, toolkit: **MIT** (see `LICENSE`).
 - `uvc-reference/hal/sc6531e_usb_hal.c`: **GPL-2.0-only** — derived from
@@ -168,7 +190,7 @@ python3 analysis/scripts/09_verify_anchors.py <dumps/>      # anchors A1-A12
   firmware images, no IMEI/NV data. Only addresses, structures, hashes and
   our own code.
 
-## 10. Upstream credits
+## 11. Upstream credits
 
 - [torvalds/linux](https://github.com/torvalds/linux) — `include/uapi/linux/usb/video.h`, `drivers/media/usb/uvc/uvc_video.c` (descriptor sizes, probe/commit wire shape)
 - [ilyakurdyukov/fpdoom](https://github.com/ilyakurdyukov/fpdoom) + barebox RFC patch — SC6531E UDC register map
@@ -176,22 +198,16 @@ python3 analysis/scripts/09_verify_anchors.py <dumps/>      # anchors A1-A12
 - REA (retro-analysis toolkit), Ghidra, Kuna decompiler — the analysis toolchain
 - USB Video Class 1.1 specification, USB 2.0 specification
 
-## 11. Version history
+## 12. Version history
 
+- **2026-12-19** — **GitHub publication**: complete history pushed to
+  `NurMohammadDuari/itel-it5031-usb-webcam`; runnable phone-kit binaries
+  (`spd_dump` Linux/Windows, `nor_fdl1`, `uvc_beacon.bin`) committed with
+  checksums + provenance; `DELIVERABLES.md` master inventory added;
+  release `v1.3` tagged with the zips, git bundle and report PDF.
 - **2026-12-18** — final report published; UVC 1.1 wire-layout fix (34-byte
   probe/commit); HAL re-sourced from fpdoom/barebox `usbio.c`; `uvc_beacon.bin`
   built; repo published.
 - **2026-12-17** — dump verification, region map, UVC absence sweep, USB
   service analysis, camera-path trace, anchor verification; handoff chain
   written.
-## 9. Quick start: run the webcam experiment on the phone (phone-kit/)
-
-One-command RAM-load kit: `phone-kit/load_webcam.sh` (Linux) or
-`phone-kit/load_webcam.bat` (Windows) turns the phone into a UVC webcam
-(test-pattern stream) for the session via boot ROM download mode - no flash
-write, phone stays a normal phone after unplug + power cycle. Build/fetch
-the binaries per `phone-kit/BUILD-PROVENANCE.md` (beacon: `make -f
-uvc-reference/ram_load/beacon.mk`; loader + FDL1: upstream
-ilyakurdyukov/spreadtrum_flash release 1.20260403 or build from source).
-Full safety ladder: `phone-kit/README-FIRST.md` and
-`uvc-reference/ram_load/RAM-LOAD-RUNBOOK.md`.
