@@ -63,14 +63,25 @@ One page that maps **every artifact** made in the IT5031 → USB webcam project
 | `verify_flash_backup.sh` | REPO `phone-kit/` | Guard script for the (future) flash path |
 | Complete kit zip | RELEASE `it5031-phone-kit.zip` | The whole kit as one download |
 
-## 5. Release assets (GitHub release `v1.3`)
+## 5. The flashed webcam-mode firmware kit
+
+| Artifact | Where | What it is |
+|---|---|---|
+| `fw_webcam.c` + linker + mk | REPO `fw-webcam/` | flash-resident payload: trigger, install engine (verify-then-patch), provider wrapper (UVC identity in the patched USB mode), EP3-IN MJPEG pump, probe/commit engine |
+| `fw_payload.bin` | REPO `fw-webcam/` | built payload, 2,644 bytes XIP at `0x3AEBE4` |
+| `build_flash_image.py` | REPO `tools/` | image builder: redirects one ps.bin call + places the payload in the erased run; enforces outside-edits = 0; self-test rebuilds the dump byte-exact |
+| `FW-WEBCAM-MODE.md` | REPO `fw-webcam/` | complete architecture + W7 on-device items |
+| `FLASH-RUNBOOK.md` | REPO `fw-webcam/` | flashing + validation ladder + rollback |
+| `it5031-webcam-flash.bin` | built from your dump | the flashable image (2,550 bytes differ from stock, all inside two declared ranges) |
+
+## 6. Release assets (GitHub release `v1.3`)
 
 - `IT5031-USB-Webcam-Feasibility-Report.pdf` — the report
 - `it5031-phone-kit.zip` — runnable kit
 - `it5031-webcam-refcode.zip` — 49-file reference package
 - `itel-it5031-usb-webcam.gitbundle` — full git history as a single file
 
-## 6. PRIVATE — never publish these
+## 7. PRIVATE — never publish these
 
 | Artifact | Why |
 |---|---|

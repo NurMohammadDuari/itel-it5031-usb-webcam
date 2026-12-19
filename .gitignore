@@ -1,4 +1,7 @@
 # build artifacts (rebuildable; never commit)
+fw-webcam/*.o
+fw-webcam/*.elf
+fw-webcam/*.map
 *.o
 *.pyc
 __pycache__/

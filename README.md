@@ -37,6 +37,7 @@ webcam?
 | [`uvc-reference/`](uvc-reference/) | The camera-USB reference package: UVC 1.1 class layer + SC6531E HAL + board glue + host self-tests + RAM-load kit (`uvc_beacon.bin`). Start here if you are implementing |
 | [`toolkit/`](toolkit/) | `it5031-camera` Python tool: read-only USB audit that watches what identity the phone actually enumerates as |
 | [`phone-kit/`](phone-kit/) | **The runnable kit**: one-command RAM-load webcam loader for Linux + Windows, binaries included (`spd_dump`, `nor_fdl1.bin`, `uvc_beacon.bin`), checksums, safety runbook. Start with `README-FIRST.md` |
+| [`fw-webcam/`](fw-webcam/) | **The flashed webcam mode**: flash-resident payload (descriptor provider hook, UVC identity, EP3 pump) + `tools/build_flash_image.py` (two-edit image builder) + `FW-WEBCAM-MODE.md` + `FLASH-RUNBOOK.md` |
 | [`checksums/`](checksums/) | SHA-256 manifests for everything produced downstream |
 | [`DELIVERABLES.md`](DELIVERABLES.md) | Master inventory: every artifact this project produced, where it lives (repo / release assets / private-only) |
 
@@ -205,6 +206,12 @@ first with `phone-kit/host_validate.sh` (PC-side, no phone needed).
   (`spd_dump` Linux/Windows, `nor_fdl1`, `uvc_beacon.bin`) committed with
   checksums + provenance; `DELIVERABLES.md` master inventory added;
   release `v1.3` tagged with the zips, git bundle and report PDF.
+- **2026-12-19** — **webcam-mode firmware kit (`fw-webcam/` + builder)**:
+  flash-resident XIP payload (dispatch-table provider hook, UVC 1.1
+  identity PID 4D04, EP3-IN pump, probe/commit engine) at 0x3AEBE4 +
+  `tools/build_flash_image.py` (two-edit image, outside-edits = 0
+  enforced, self-test = byte-exact); `FW-WEBCAM-MODE.md` + 
+  `FLASH-RUNBOOK.md`. W7 on-device items listed in FW-WEBCAM-MODE.md §3.
 - **2026-12-18** — final report published; UVC 1.1 wire-layout fix (34-byte
   probe/commit); HAL re-sourced from fpdoom/barebox `usbio.c`; `uvc_beacon.bin`
   built; repo published.
