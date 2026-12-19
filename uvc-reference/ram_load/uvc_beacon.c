@@ -68,6 +68,10 @@ int beacon_main(void) {
     if (sc6531e_usb_init(&g_usb, 0x90000000u) != UVC_OK) return 1;
     g_hal = sc6531e_usb_hal();
 
+    /* Bypass the interrupt-controller gate until verified on this shell.
+     * Re-enable with sc6531e_usb_irq_gate(1) if the gate works. */
+    sc6531e_usb_irq_gate(0);
+
     uvc_control_init(&g_ctrl, g_hal);
     uvc_stream_init(&g_stream, g_hal, UVC_EP_ADDR);
     sc6531e_usb_set_setup_handler(&g_usb, beacon_ep0, NULL);
@@ -81,11 +85,16 @@ int beacon_main(void) {
      * becomes an ISR + task split (see board/it5031_glue.c for the
      * RTOS-shaped version). */
     for (;;) {
+        sc6531e_usb_tick();
         sc6531e_usb_irq(&g_usb);
         if (g_stream.active && uvc_stream_idle(&g_stream)) {
             (void)uvc_stream_submit_frame(&g_stream, UVC_TEST_JPEG,
                                           UVC_TEST_JPEG_LEN, NULL);
         }
+        /* Cooperative yield: prevent the poll loop from starving the
+         * USB controller between IRQ passes. */
+        for (volatile int i = 0; i < 1000; i++)
+            __asm volatile ("nop");
     }
     return 0;                                     /* unreachable */
 }

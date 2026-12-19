@@ -96,7 +96,9 @@ typedef struct {
 
 static sc6531e_usb_t *U;
 static usb_hal_t HAL_VT;
-static in_xfer_t tx;              /* one in-flight transfer per EP IN    */
+static in_xfer_t tx;              /* one in-flight transfer per EP IN */
+static uint32_t g_systick = 0;    /* software 100 ns tick               */
+static uint8_t irq_gate_enabled = 1;
 
 static inline volatile uint32_t *reg(uint32_t off) {
     return (volatile uint32_t *)(U->base + off);
@@ -144,14 +146,24 @@ static void fifo_read_out(void *buf, uint16_t len) {
 
 static int hal_ep0_send(const void *data, uint16_t len, void *ctx,
                         void (*done)(void *ctx, int status)) {
-    (void)ctx; (void)done;            /* EP0 completes inside the IRQ glue */
+    (void)ctx; (void)done;
     if (!U || len > 64) return -1;
     /* usbio.c usb_send(ep=0): MAXPSIZE(ENDP0_CTRL, len),
      * TR_SIZE_IN_ENDP0 = len, FIFO, trigger bit 27. */
     max_packet(ENDP0_CTRL, len);
     transfer_size(TR_SIZE_IN_ENDP0, len);
-    fifo_write(FIFO_ENDP0_IN, data, len);
+    if (len) fifo_write(FIFO_ENDP0_IN, data, len);
     *reg(ENDP0_CTRL) |= EP_TXPKT_ARM;
+    /* Block until EP0 IN transfer completes (usbio.c pattern).
+     * INT_STS_ENDP0 bit8 is asserted when the EP0 transfer ends. */
+    for (volatile int i = 0; i < 400000; i++) {
+        if (*reg(INT_STS_ENDP0) & INT_EP0_SETUP) {
+            *reg(INT_CLR_ENDP0) |= INT_EP0_SETUP;
+            break;
+        }
+    }
+    /* Re-arm EP0 for the next SETUP / status-stage OUT. */
+    *reg(ENDP0_CTRL) |= EP_BUF_READY;
     return 0;
 }
 
@@ -247,15 +259,17 @@ static void ep0_setup(void) {
         hal_ep0_send(NULL, 0, NULL, NULL);
     }
     *reg(INT_CLR_ENDP0) = 0x3fff;               /* usbio.c pattern      */
-    *reg(INT_CLR) = 0x7f;
+    *reg(INT_CLR) = 0x7f | INT_EP0_SETUP;       /* clear global incl EP0 bit8 */
 }
 
 void sc6531e_usb_irq(sc6531e_usb_t *u) {
     if (!u || !u->enabled) return;
 #if SC6531E_IRQ_GATE
     /* usbio.c usb_check_int(): only touch the USB registers when the
-     * interrupt controller reports the USB line (bit 5, SC6531DA/E). */
-    if ((*(volatile uint32_t *)IRQ_GATE_ADDR & IRQ_GATE_MASK) == 0) return;
+     * interrupt controller reports the USB line (bit 5, SC6531DA/E).
+     * Can be bypassed at runtime with sc6531e_usb_irq_gate(0). */
+    if (irq_gate_enabled &&
+        (*(volatile uint32_t *)IRQ_GATE_ADDR & IRQ_GATE_MASK) == 0) return;
 #endif
     uint32_t st = *reg(INT_STS);
     if (st & 0x3fffu) {
@@ -274,14 +288,26 @@ void sc6531e_usb_irq(sc6531e_usb_t *u) {
             *reg(INT_CLR_ENDP3) = 0x3fff;
         }
     }
-    *reg(INT_CLR) = 0x7f;
+    *reg(INT_CLR) = 0x7f | INT_EP0_SETUP;
+}
+
+void sc6531e_usb_irq_gate(int enable) {
+    irq_gate_enabled = (uint8_t)(enable ? 1 : 0);
+}
+
+static uint32_t hal_now_100ns(void) {
+    return g_systick;
+}
+
+void sc6531e_usb_tick(void) {
+    g_systick += 1000u;   /* ~100 us per tick, sufficient for pacing */
 }
 
 /* --------------------------------- init ------------------------------- */
 
 static const struct { usb_hal_t vt; } HAL_INIT = {{
     hal_ep0_send, hal_ep0_stall, hal_ep_config, hal_ep_submit_in,
-    hal_ep_halt, NULL, NULL
+    hal_ep_halt, NULL, hal_now_100ns
 }};
 
 int sc6531e_usb_init(sc6531e_usb_t *u, uintptr_t base) {

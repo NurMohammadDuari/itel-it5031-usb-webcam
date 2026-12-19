@@ -37,6 +37,16 @@ const usb_hal_t *sc6531e_usb_hal(void);
  * bulk-IN completions. */
 void sc6531e_usb_irq(sc6531e_usb_t *u);
 
+/* Bypass or re-enable the interrupt-controller gate (bit 5 of
+ * IRQ_GATE_ADDR). Call sc6531e_usb_irq_gate(0) if the gate blocks all
+ * USB interrupts on this shell; re-enable with sc6531e_usb_irq_gate(1)
+ * once verified. */
+void sc6531e_usb_irq_gate(int enable);
+
+/* Advance the software 100 ns tick used for UVC frame pacing. Call from
+ * the main poll loop. */
+void sc6531e_usb_tick(void);
+
 void sc6531e_usb_set_setup_handler(sc6531e_usb_t *u,
     int (*handler)(void *ctx, const uvc_setup_t *s,
                    const uint8_t *out_data, uint16_t out_len),
