@@ -139,7 +139,7 @@ def main() -> int:
     # 2. the payload image in the erased run
     out[PAYLOAD_BASE:PAYLOAD_BASE + len(payload)] = payload
 
-    # ---- verification: only the three edit ranges may differ ------------
+    # ---- verification: only the declared edit ranges may differ ------------
     edits = [
         (HOOK_BL_OFF, HOOK_BL_OFF + 4, "hook bl"),
         (PAYLOAD_BASE, PAYLOAD_BASE + len(payload), "payload"),

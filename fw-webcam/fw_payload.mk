@@ -1,9 +1,10 @@
 # fw_payload.mk - flash-resident webcam payload build.
-# Output: fw_payload.bin  (<= 5.5 KiB, linked at 0x003AE200)
+# Output: fw_payload.bin  (<= 4,124 B budget, linked at 0x003AEBE4)
 #         fw_payload.nm   (symbol table used by build_flash_image.py)
 #
-# The payload executes XIP from NOR at 0x003AE200 (erased gap before the
-# NV partition). Mutables live in .fwram at 0x043BF800 (zero block).
+# The payload executes XIP from NOR at 0x003AEBE4 (the erased run
+# 0x3AEBE4-0x3AFC00 before the sparse-record cluster). Mutables live in
+# .fwram at 0x043BF800 (zero block).
 # Streaming endpoint: EP3 IN (0x83) - the path proven on SC6531E silicon
 # by fpdoom/barebox usbio.c; the stock composite slot templates also use
 # EP3 IN for their vendor interface (kern 0x04042E40 word dump).
@@ -23,7 +24,7 @@ LDFLAGS  = $(CPUFLAGS) -nostdlib -Wl,--gc-sections \
            -Wl,-T,fw_link.ld -Wl,--build-id=none -Wl,-Map,fw_payload.map
 
 SRCS = fw_webcam.c ../uvc-reference/uvc/uvc_desc.c ../uvc-reference/uvc/uvc_ctrl.c ../uvc-reference/uvc/uvc_stream.c \
-       ../uvc-reference/hal/sc6531e_usb_hal.c ../uvc-reference/ram_load/libc_min.c
+	../uvc-reference/hal/sc6531e_usb_hal.c ../uvc-reference/ram_load/libc_min.c
 OBJS = $(SRCS:.c=.o)
 
 .PHONY: all clean check

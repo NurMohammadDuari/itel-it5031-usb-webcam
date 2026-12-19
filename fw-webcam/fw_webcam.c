@@ -1,11 +1,12 @@
 /* fw_webcam.c - flash-resident webcam-mode payload for the IT5031.
  *
  * Firmware-side implementation of the W1-W3 descriptor layer
- * (INTEGRATION.md). Linked at 0x003AE200, executed IN PLACE from the NOR
+ * (INTEGRATION.md). Linked at 0x003AEBE4, executed IN PLACE from the NOR
  * flash mirror (SC6531E maps CS0 at 0x00000000; ps.bin proves XIP). The
- * payload occupies the erased gap 0x3AEA00-0x3B0000 before the NV
- * partition - no firmware container is re-encoded
- * (see tools/build_flash_image.py for the only bytes that change).
+ * payload occupies the erased run 0x3AEBE4-0x3AFC00 before the
+ * sparse-record cluster at 0x3AFC00 - no firmware container is
+ * re-encoded (see tools/build_flash_image.py for the only bytes that
+ * change).
  *
  * HOOK CHAIN (one hook, everything else stays stock):
  *
