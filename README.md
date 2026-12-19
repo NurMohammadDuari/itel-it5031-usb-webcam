@@ -184,3 +184,14 @@ python3 analysis/scripts/09_verify_anchors.py <dumps/>      # anchors A1-A12
 - **2026-12-17** — dump verification, region map, UVC absence sweep, USB
   service analysis, camera-path trace, anchor verification; handoff chain
   written.
+## 9. Quick start: run the webcam experiment on the phone (phone-kit/)
+
+One-command RAM-load kit: `phone-kit/load_webcam.sh` (Linux) or
+`phone-kit/load_webcam.bat` (Windows) turns the phone into a UVC webcam
+(test-pattern stream) for the session via boot ROM download mode - no flash
+write, phone stays a normal phone after unplug + power cycle. Build/fetch
+the binaries per `phone-kit/BUILD-PROVENANCE.md` (beacon: `make -f
+uvc-reference/ram_load/beacon.mk`; loader + FDL1: upstream
+ilyakurdyukov/spreadtrum_flash release 1.20260403 or build from source).
+Full safety ladder: `phone-kit/README-FIRST.md` and
+`uvc-reference/ram_load/RAM-LOAD-RUNBOOK.md`.
