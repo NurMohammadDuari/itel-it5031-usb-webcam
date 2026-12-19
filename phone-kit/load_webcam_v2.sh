@@ -7,7 +7,6 @@ set -eu
 KIT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 BEACON="$KIT_DIR/../uvc-reference/ram_load/uvc_beacon.bin"
 FDL1="${IT5031_FDL1:-$KIT_DIR/it5031-wds055-fdl1.bin}"
-FDL2="${IT5031_FDL2:-$KIT_DIR/it5031-wds055-fdl2.bin}"
 SPD="$KIT_DIR/linux/spd_dump"
 EXPECTED_BEACON_SHA="01ef7e988a2e0c5acb912d96b0134777e7ea6e5eb9940909d1420321a1e4c53a"
 
@@ -39,13 +38,11 @@ RAM-only IT5031 webcam experiment
 3. Remove the battery for 10 seconds and put it back.
 4. Hold the numeric 1 key while reconnecting USB.
 5. Wait for 1782:4d00, the Spreadtrum download identity.
-6. The loader will load the matched FDL2 into RAM.
+6. The loader loads FDL1 then the UVC beacon via ram_exec.
 
-This stage only loads the phone-matched FDL2 into RAM; it does not load the
-experimental webcam beacon. If 1782:4d00 never appears, stop and do not try
-flash commands.
+If 1782:4d00 never appears, stop and do not try flash commands.
 EOF
 
 exec "$SPD" --wait 300 \
     fdl "$FDL1" 0x40004000 \
-    fdl "$FDL2" 0x14000000
+    ram_exec "$BEACON" 0x14000000
