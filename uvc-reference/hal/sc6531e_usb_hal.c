@@ -156,7 +156,7 @@ static int hal_ep0_send(const void *data, uint16_t len, void *ctx,
     *reg(ENDP0_CTRL) |= EP_TXPKT_ARM;
     /* Block until EP0 IN transfer completes (usbio.c pattern).
      * INT_STS_ENDP0 bit8 is asserted when the EP0 transfer ends. */
-    for (volatile int i = 0; i < 400000; i++) {
+    for (volatile int i = 0; i < 4000000; i++) {
         if (*reg(INT_STS_ENDP0) & INT_EP0_SETUP) {
             *reg(INT_CLR_ENDP0) |= INT_EP0_SETUP;
             break;
@@ -259,7 +259,7 @@ static void ep0_setup(void) {
         hal_ep0_send(NULL, 0, NULL, NULL);
     }
     *reg(INT_CLR_ENDP0) = 0x3fff;               /* usbio.c pattern      */
-    *reg(INT_CLR) = 0x7f | INT_EP0_SETUP;       /* clear global incl EP0 bit8 */
+    *reg(INT_CLR) = 0x7f;                       /* global bits 0-6 only; EP0 handled via INT_CLR_ENDP0 */
 }
 
 void sc6531e_usb_irq(sc6531e_usb_t *u) {
@@ -288,7 +288,7 @@ void sc6531e_usb_irq(sc6531e_usb_t *u) {
             *reg(INT_CLR_ENDP3) = 0x3fff;
         }
     }
-    *reg(INT_CLR) = 0x7f | INT_EP0_SETUP;
+    *reg(INT_CLR) = 0x7f;
 }
 
 void sc6531e_usb_irq_gate(int enable) {

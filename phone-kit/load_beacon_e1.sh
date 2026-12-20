@@ -9,7 +9,8 @@ KIT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 SPD="$KIT_DIR/linux/spd_dump"
 FDL1="${IT5031_FDL1:-$KIT_DIR/it5031-wds055-fdl1.bin}"
 BEACON="$KIT_DIR/../uvc-reference/ram_load/uvc_beacon.bin"
-EXPECTED_BEACON_SHA="01ef7e988a2e0c5acb912d96b0134777e7ea6e5eb9940909d1420321a1e4c53a"
+EXPECTED_BEACON_SHA="16aedf917746b8b78fa929031bdfcf6f9708ed0ca0fb7cf65e775f6dafdf584c"
+
 
 for path in "$SPD" "$FDL1" "$BEACON"; do
     [ -f "$path" ] || { echo "missing: $path" >&2; exit 1; }

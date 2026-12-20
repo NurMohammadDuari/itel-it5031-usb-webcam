@@ -165,6 +165,10 @@ int uvc_control_request(uvc_ctrl_t *c, const uvc_setup_t *s,
             static const uint16_t st = 0;
             return reply(c, &st, 2);
         }
+        if (s->bmRequestType == 0x00 && s->bRequest == 0x05) { /* SET_ADDRESS */
+            /* USB device controller auto-handles address change; ACK with ZLP status stage IN */
+            return UVC_OK;
+        }
         return UVC_ERR_STALL;
     }
 

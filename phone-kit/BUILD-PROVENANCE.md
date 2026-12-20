@@ -6,7 +6,7 @@ or fetch them exactly as follows.
 
 | File | Provenance | SHA-256 |
 |---|---|---|
-| `uvc_beacon.bin` | built from `uvc-reference/` via `make -f ram_load/beacon.mk` (gcc-arm-none-eabi 14.2.rel1); byte-reproducible | `0d1af66e9be554d16aaf2a1cf09b7540da9e6b8ac8196a9f774a0ded50d5457b` |
+| `uvc-reference/ram_load/uvc_beacon.bin` | built from `uvc-reference/` via `make -f ram_load/beacon.mk` (gcc-arm-none-eabi 14.2.rel1); byte-reproducible | `16aedf917746b8b78fa929031bdfcf6f9708ed0ca0fb7cf65e775f6dafdf584c` |
 | `nor_fdl1.bin` (default) | upstream release 1.20260403 of ilyakurdyukov/spreadtrum_flash (community-tested on SC6531E) | `53a9c699d16b55413907d08b9c9a66899717b29c70b90113c22e2846970e29b1` |
 | `nor_fdl1-srcbuild.bin` | built from the same repo's `custom_fdl/` (CHIP=1, arm-none-eabi 14.2, `-I` shim for the missing newlib `string.h`; its `usbio.c` is the register-map source this project's HAL was written from) | `f4b8db81c8087494be76cbb64d21b96f2013d838d92cedd92f0d1be4b7b5d52d` |
 | `linux/spd_dump` | built from ilyakurdyukov/spreadtrum_flash master (single-file C, libusb-1.0) | `0bbcf8de70cbc2b4acc7d1759700ecc710456ac78f7640a731070c45cbe6a92c` |

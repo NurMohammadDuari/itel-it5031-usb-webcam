@@ -7,8 +7,10 @@ set -eu
 KIT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 BEACON="$KIT_DIR/../uvc-reference/ram_load/uvc_beacon.bin"
 FDL1="${IT5031_FDL1:-$KIT_DIR/it5031-wds055-fdl1.bin}"
+EXPECTED_BEACON_SHA="16aedf917746b8b78fa929031bdfcf6f9708ed0ca0fb7cf65e775f6dafdf584c"
+FDL2="${IT5031_FDL2:-$KIT_DIR/it5031-wds055-fdl2.bin}"
 SPD="$KIT_DIR/linux/spd_dump"
-EXPECTED_BEACON_SHA="01ef7e988a2e0c5acb912d96b0134777e7ea6e5eb9940909d1420321a1e4c53a"
+
 
 for path in "$SPD" "$FDL1" "$BEACON"; do
     if [ ! -f "$path" ]; then

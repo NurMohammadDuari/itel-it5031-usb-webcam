@@ -1,0 +1,44 @@
+{
+  "tool": "build_flash_image.py",
+  "dump_sha256": "14b843ec08023f14c7c7041a7b78151d3b7ce422102077d5b5614e9e458449c7",
+  "hook_bl": {
+    "offset": "0xf96c",
+    "found": "0xeb0075ea",
+    "expected": "0xeb0075ea",
+    "match": true
+  },
+  "payload_gap": {
+    "range": [
+      "0x3aebe4",
+      "0x3afc00"
+    ],
+    "all_ff": true,
+    "size": 4124
+  },
+  "payload": {
+    "bytes": 2648,
+    "sha256": "6c4c53c3699fd9908f412b6e8cea50a394876979d2f95d09e9d0bdcd034b3273",
+    "hook_entry": "0x3aebe4",
+    "provider_entry": "0x3aebf8",
+    "xip_base_ok": true
+  },
+  "edits": [
+    {
+      "range": [
+        "0xf96c",
+        "0xf970"
+      ],
+      "what": "hook bl"
+    },
+    {
+      "range": [
+        "0x3aebe4",
+        "0x3af63c"
+      ],
+      "what": "payload"
+    }
+  ],
+  "bytes_changed": 2554,
+  "bytes_changed_outside_edits": 0,
+  "out_sha256": "5a7a7648e44d2bb583522542d7520536e007a2fb963d79b1da09ca5b3cd22cce"
+}
